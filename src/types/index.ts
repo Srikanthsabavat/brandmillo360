@@ -1,7 +1,23 @@
+/** Venue / client segment for filtering the showcase. */
+export type ProjectCategory =
+  | "software"
+  | "restaurant"
+  | "theatre"
+  | "corporate"
+  | "healthcare"
+  | "industrial"
+  | "retail";
+
 export interface Project {
   id: string;
   title: string;
+  /** City name, e.g. Hyderabad (used for Hyderabad vs pan-India filters). */
+  city: string;
+  /** Area or neighbourhood, e.g. HITEC City — shown with location line. */
+  area?: string;
+  /** Legacy single-line location; if set without area, still shown in UI. */
   location: string;
+  category: ProjectCategory;
   slug: string;
   image: string;
   excerpt?: string;

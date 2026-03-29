@@ -2,8 +2,8 @@ import type { SiteConfig, NavLink } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Brandmill 360",
-  tagline: "We Build Brands That Builds Business",
-  contactName: "Dev",
+  tagline: "We build visual brands that grow business",
+  contactName: "Brandmill Team",
   phone: "+91 9848492049",
   email: "dev@brandmill360.com",
   address: "H.no. 7-1-216, Balkampet Road, S.R. Nagar, Hyderabad - 500 016 Telangana",

@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { productCategories } from "@/lib/data/products";
+import { productCategories, productsIntro } from "@/lib/data/products";
 import { ProductCard } from "@/components/cards/ProductCard";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Channel letters, back-lit signs, directional signage, non-illuminated letters, and graphics.",
+  description: productsIntro.description,
 };
 
 export default function ProductsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-12">
-        <p className="text-sm font-medium text-amber-400">What we make</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Products</h1>
-        <p className="mt-4 max-w-2xl text-slate-400">
-          From illuminated channel letters and lightboxes to directional and safety signs — we design and fabricate signage for every application.
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div className="glass-panel mb-10 rounded-3xl p-7 sm:mb-12 sm:p-10">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">
+          {productsIntro.eyebrow}
+        </p>
+        <h1 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-5xl">{productsIntro.title}</h1>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          {productsIntro.description}
         </p>
       </div>
 
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-9 lg:grid-cols-3 lg:gap-10">
         {productCategories.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

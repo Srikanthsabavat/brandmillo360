@@ -16,9 +16,9 @@ const resources = [
 export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <p className="text-sm font-medium text-amber-400">Guides</p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Resources</h1>
-      <p className="mt-4 max-w-2xl text-slate-400">
+      <p className="text-sm font-semibold uppercase tracking-wide text-amber-700">Guides</p>
+      <h1 className="mt-2 font-display text-3xl font-bold text-slate-900 sm:text-4xl">Resources</h1>
+      <p className="mt-4 max-w-2xl text-slate-600">
         Installation methods and best practices for our signage types.
       </p>
 
@@ -27,11 +27,11 @@ export default function ResourcesPage() {
           <li key={r.title}>
             <Link
               href={r.href}
-              className="block rounded-xl border border-slate-800 bg-slate-900/50 p-6 transition-colors hover:border-amber-500/50 hover:bg-slate-900"
+              className="block rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-sm transition-colors hover:border-amber-200 hover:bg-amber-50/50"
             >
-              <h3 className="font-semibold text-white">{r.title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{r.description}</p>
-              <span className="mt-3 inline-flex items-center text-sm text-amber-400">Read more →</span>
+              <h3 className="font-semibold text-slate-900">{r.title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{r.description}</p>
+              <span className="mt-3 inline-flex items-center text-sm font-medium text-amber-700">Read more →</span>
             </Link>
           </li>
         ))}

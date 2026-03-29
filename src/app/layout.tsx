@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Syne } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
@@ -16,6 +16,12 @@ const syne = Syne({
   subsets: ["latin"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f8fafc",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -37,7 +43,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${outfit.variable} ${syne.variable} min-h-screen bg-slate-950 font-sans text-slate-200 antialiased`}>
+      <body
+        className={`${outfit.variable} ${syne.variable} min-h-screen font-sans text-slate-800 antialiased`}
+      >
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

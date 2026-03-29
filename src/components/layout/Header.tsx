@@ -10,13 +10,13 @@ export function Header() {
   const [productsOpen, setProductsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/50 bg-slate-950/95 backdrop-blur supports-[backdrop-filter]:bg-slate-950/80">
+    <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="text-xl font-bold tracking-tight text-white sm:text-2xl"
-        >
-          {siteConfig.name}
+        <Link href="/" className="flex items-center gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-300/80 bg-gradient-to-br from-amber-50 to-amber-100/80 font-display text-sm font-bold text-amber-800 shadow-sm">
+            BM
+          </span>
+          <span className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{siteConfig.name}</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -30,7 +30,7 @@ export function Header() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-amber-400"
+                  className="flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-amber-700"
                   aria-expanded={productsOpen}
                 >
                   {link.label}
@@ -40,12 +40,12 @@ export function Header() {
                 </button>
                 {productsOpen && (
                   <div className="absolute left-0 top-full pt-2">
-                    <div className="min-w-[220px] rounded-lg border border-slate-700 bg-slate-900 py-2 shadow-xl">
+                    <div className="min-w-[220px] rounded-xl border border-slate-200/90 bg-white py-2 shadow-xl shadow-slate-900/10 ring-1 ring-slate-900/5">
                       {link.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block px-4 py-2 text-sm text-slate-300 hover:bg-slate-800 hover:text-amber-400"
+                          className="block px-4 py-2 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-800"
                         >
                           {child.label}
                         </Link>
@@ -58,7 +58,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-slate-300 hover:text-amber-400"
+                className="text-sm font-medium text-slate-600 hover:text-amber-700"
               >
                 {link.label}
               </Link>
@@ -69,7 +69,7 @@ export function Header() {
         <div className="hidden items-center gap-4 md:flex">
           <a
             href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-            className="text-sm text-slate-400 hover:text-amber-400"
+            className="text-sm font-medium text-slate-600 hover:text-amber-700"
           >
             {siteConfig.phone}
           </a>
@@ -78,7 +78,7 @@ export function Header() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
+          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -95,7 +95,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.flatMap((link) =>
               link.children
@@ -103,7 +103,7 @@ export function Header() {
                     <Link
                       key={child.href}
                       href={child.href}
-                      className="rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800"
+                      className="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50"
                       onClick={() => setMobileOpen(false)}
                     >
                       {child.label}
@@ -113,14 +113,14 @@ export function Header() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800"
+                      className="rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-50"
                       onClick={() => setMobileOpen(false)}
                     >
                       {link.label}
                     </Link>,
                   ]
             )}
-            <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="rounded-lg px-3 py-2 text-slate-300">
+            <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="rounded-lg px-3 py-2 text-slate-700">
               {siteConfig.phone}
             </a>
             <EnquiryButton className="mt-2 w-full justify-center" />
